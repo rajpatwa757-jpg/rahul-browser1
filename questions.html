@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Question Bank</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eef3ff;
+  padding: 15px;
+}
+h1 {color: #1455bb; text-align:center;}
+input {
+  width: 95%;
+  padding: 13px;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.card {
+  background: white;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 12px;
+}
+.answer {color: green;}
+button {
+  background: #1455bb;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 7px;
+}
+</style>
+</head>
+<body>
+
+<h1>📚 Computer Question Bank</h1>
+<p>कंप्यूटर के महत्वपूर्ण प्रश्न और उत्तर पढ़ें।</p>
+
+<input id="search" type="text"
+placeholder="प्रश्न खोजें..."
+oninput="showQuestions()">
+
+<div id="questions"></div>
+
+<a href="index.html">🏠 Home पर जाएँ</a>
+
+<script>
+const data = [
+["कंप्यूटर क्या है?","कंप्यूटर एक इलेक्ट्रॉनिक मशीन है।"],
+["कंप्यूटर का जनक कौन है?","चार्ल्स बैबेज।"],
+["CPU का पूरा नाम क्या है?","Central Processing Unit."],
+["RAM का पूरा नाम क्या है?","Random Access Memory."],
+["ROM का पूरा नाम क्या है?","Read Only Memory."],
+["एक Byte में कितने Bit होते हैं?","8 Bit."],
+["कंप्यूटर की सबसे छोटी इकाई क्या है?","Bit."],
+["कीबोर्ड क्या है?","Input Device."],
+["मॉनिटर क्या है?","Output Device."],
+["माउस क्या है?","Pointing Input Device."],
+["Windows क्या है?","Operating System."],
+["WWW का पूरा नाम क्या है?","World Wide Web."],
+["HTML का पूरा नाम क्या है?","HyperText Markup Language."],
+["CSS का पूरा नाम क्या है?","Cascading Style Sheets."],
+["USB का पूरा नाम क्या है?","Universal Serial Bus."],
+["UPS का पूरा नाम क्या है?","Uninterruptible Power Supply."],
+["ALU का पूरा नाम क्या है?","Arithmetic Logic Unit."],
+["GUI का पूरा नाम क्या है?","Graphical User Interface."],
+["MS Word का उपयोग किसलिए होता है?","दस्तावेज बनाने के लिए।"],
+["MS Excel का उपयोग किसलिए होता है?","गणना और Spreadsheet बनाने के लिए।"],
+["PowerPoint का उपयोग किसलिए होता है?","Presentation बनाने के लिए।"],
+["Copy की Shortcut Key क्या है?","Ctrl + C."],
+["Paste की Shortcut Key क्या है?","Ctrl + V."],
+["Save की Shortcut Key क्या है?","Ctrl + S."],
+["Print की Shortcut Key क्या है?","Ctrl + P."]
+];
+
+function showQuestions() {
+ const search = document.getElementById("search").value.toLowerCase();
+ const box = document.getElementById("questions");
+ box.innerHTML = "";
+
+ const filtered = data.filter(item =>
+   (item[0] + " " + item[1]).toLowerCase().includes(search)
+ );
+
+ filtered.forEach((item,index) => {
+   box.innerHTML += `
+   <div class="card">
+   <h3>${index+1}. ${item[0]}</h3>
+   <details>
+   <summary><button>उत्तर देखें</button></summary>
+   <p class="answer">${item[1]}</p>
+   </details>
+   </div>`;
+ });
+
+ if(filtered.length === 0) {
+   box.innerHTML = "<p>कोई प्रश्न नहीं मिला।</p>";
+ }
+}
+
+showQuestions();
+</script>
+
+</body>
+</html>

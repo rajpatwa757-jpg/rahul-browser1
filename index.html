@@ -1,0 +1,182 @@
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123d85">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahul Browser</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("App Ready"))
+      .catch(error => console.log(error));
+  });
+}
+</script>
+
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#edf3ff;
+ color:#172554;
+ transition:.3s;
+}
+header{
+ background:#123d85;
+ color:white;
+ padding:25px 15px;
+ text-align:center;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ font-size:42px;
+}
+.search{
+ display:flex;
+ gap:7px;
+ margin:20px 12px;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:13px;
+ border:1px solid #aaa;
+ border-radius:25px;
+}
+button{
+ background:#1455bb;
+ color:white;
+ border:0;
+ padding:12px;
+ border-radius:9px;
+}
+.container{padding:12px}
+.card{
+ background:white;
+ padding:18px;
+ margin:12px 0;
+ border-radius:15px;
+ box-shadow:0 3px 9px #0001;
+}
+.card h3{margin-top:0}
+.card button{width:100%}
+h2{margin-left:5px}
+footer{
+ text-align:center;
+ padding:20px;
+ color:gray;
+}
+.dark{
+ background:#101827;
+ color:white;
+}
+.dark .card{
+ background:#263449;
+ color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🌐</div>
+<h1>RAHUL BROWSER</h1>
+<p>Search • Learn • Grow</p>
+</header>
+
+<div class="search">
+<input id="query"
+placeholder="Google पर कुछ खोजें...">
+<button onclick="searchGoogle()">🔍</button>
+</div>
+
+<div class="container">
+
+<h2>📚 Learning Center</h2>
+
+<div class="card">
+<h3>💻 Computer Basic</h3>
+<p>कंप्यूटर की पूरी जानकारी।</p>
+<button onclick="openPage('computer.html')">Open Course</button>
+</div>
+
+<div class="card">
+<h3>📘 ADCA Course</h3>
+<p>ADCA के महत्वपूर्ण प्रश्न और उत्तर।</p>
+<button onclick="openPage('adca.html')">Open Course</button>
+</div>
+
+<div class="card">
+<h3>📝 Online Test</h3>
+<p>अपनी तैयारी जाँचें।</p>
+<button onclick="openPage('test.html')">Start Test</button>
+</div>
+
+<div class="card">
+<h3>📚 Question Bank</h3>
+<p>100+ कंप्यूटर प्रश्नों की तैयारी।</p>
+<button onclick="openPage('questions.html')">Open Questions</button>
+</div>
+
+<div class="card">
+<h3>📗 MS Word</h3>
+<button onclick="openPage('word.html')">Open Word</button>
+</div>
+
+<div class="card">
+<h3>📊 MS Excel</h3>
+<button onclick="openPage('excel.html')">Open Excel</button>
+</div>
+
+<div class="card">
+<h3>📽️ MS PowerPoint</h3>
+<button onclick="openPage('ppt.html')">Open PowerPoint</button>
+</div>
+
+<div class="card">
+<h3>🌐 HTML Course</h3>
+<button onclick="openPage('html.html')">Open HTML</button>
+</div>
+
+<div class="card">
+<h3>🎨 CSS Course</h3>
+<button onclick="openPage('css.html')">Open CSS</button>
+</div>
+
+<div class="card">
+<h3>🌙 Dark Mode</h3>
+<button onclick="toggleDark()">Dark / Light बदलें</button>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Rahul Browser</p>
+<p>Made with ❤️ using HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+function openPage(page){
+ location.href=page;
+}
+
+function searchGoogle(){
+ let q=document.getElementById("query").value.trim();
+ if(q){
+  location.href=
+  "https://www.google.com/search?q="+encodeURIComponent(q);
+ }
+}
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
